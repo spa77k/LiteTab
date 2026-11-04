@@ -1,0 +1,17 @@
+name: LiteTab
+version: '${project.version}'
+main: dev.spa.litetab.LiteTabPlugin
+api-version: "1.21.4"
+author: spa
+description: Lightweight tablist header/footer and group prefix/suffix plugin
+softdepend: [PlaceholderAPI]
+
+commands:
+  litetab:
+    description: LiteTab administration command
+    usage: /litetab reload
+
+permissions:
+  litetab.reload:
+    description: Allows reloading the LiteTab configuration with /litetab reload
+    default: op

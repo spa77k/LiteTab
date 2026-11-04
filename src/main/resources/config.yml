@@ -1,0 +1,30 @@
+# Refresh interval in ticks (20 = 1 second). Header/footer animation advances one frame per refresh.
+update-interval-ticks: 20
+
+header-footer:
+  enabled: true
+  # Each frame is a list of lines. With several frames, they cycle as an animation.
+  header:
+    - - "<gradient:#5ee7df:#b490ca><bold>LiteTab Server</bold></gradient>"
+      - "<gray>Online: <white>%online%</white>/<white>%max%</white>"
+    - - "<gradient:#b490ca:#5ee7df><bold>LiteTab Server</bold></gradient>"
+      - "<gray>Online: <white>%online%</white>/<white>%max%</white>"
+  footer:
+    - - "<gray>Ping: <white>%ping%ms</white>  TPS: <white>%tps%</white>"
+
+prefixes:
+  enabled: true
+  # A player belongs to the group with the lowest priority among the groups whose
+  # permission litetab.group.<name> is explicitly granted. Fallback: default.
+  # Lower priority = higher in the tab list.
+  groups:
+    admin:
+      priority: 10
+      prefix: "<red><bold>ADMIN</bold></red> "
+      suffix: ""
+      name-color: red
+    default:
+      priority: 1000
+      prefix: "<gray>"
+      suffix: ""
+      name-color: gray
