@@ -40,7 +40,7 @@ LiteTab is a small Paper plugin that does two things: it shows a configurable ta
 
 | Command | Description | Permission |
 |---|---|---|
-| `/litetab reload` | Reload `config.yml` and re-apply the tablist to everyone | `litetab.reload` |
+| `/litetab reload` | Reload `config.yml` and re-apply the tablist to everyone. Also works from the console. | `litetab.reload` |
 
 ## Permissions
 
@@ -92,21 +92,33 @@ prefixes:
       name-color: gray
 ```
 
+| Key | Default | Description |
+|---|---|---|
+| `update-interval-ticks` | `20` | How often LiteTab refreshes, in ticks (20 ticks = 1 second). Must be a whole number of at least 1; otherwise `20` is used with a warning. |
+| `header-footer.enabled` | `true` | Send the header and footer. `false` turns off both without affecting prefixes. |
+| `header-footer.header` | Two frames (see above) | Header frames. |
+| `header-footer.footer` | One frame (see above) | Footer frames. |
+| `prefixes.enabled` | `true` | Use groups for prefix, suffix, name colour and sorting. With `false`, LiteTab creates no scoreboard teams. |
+| `prefixes.groups.<name>.priority` | `1000` | Sort order. Lower values appear higher in the tab list. |
+| `prefixes.groups.<name>.prefix` | `""` | Text shown before the player name. |
+| `prefixes.groups.<name>.suffix` | `""` | Text shown after the player name. |
+| `prefixes.groups.<name>.name-color` | `white` | Colour of the player name. |
+
+The defaults in the last four rows apply when a key is left out of a group.
+
 ### Header and footer
 
-`header-footer.header` and `header-footer.footer` are lists of frames. Each frame is a list of lines, joined with newlines when sent. With more than one frame, LiteTab advances one frame per refresh, so `update-interval-ticks` also controls the animation speed.
-
-`header-footer.enabled: false` disables both header and footer without touching prefixes.
+`header-footer.header` and `header-footer.footer` are lists of frames. Each frame is a list of lines, joined with newlines when sent. A plain string is also accepted as a one-line frame. With more than one frame, LiteTab advances one frame per refresh, so `update-interval-ticks` also controls the animation speed.
 
 ### Prefixes and sorting
 
 Groups live under `prefixes.groups.<name>`:
 
-- `priority`: lower values sort higher in the tab list. Values from 0 to 9999 are recommended because the team name pads the priority to four digits.
+- `priority`: lower values sort higher in the tab list. Values from 0 to 9999 are recommended because the team name pads the priority to four digits. If a player matches several groups with the same priority, the group whose name comes first alphabetically is used.
 - `prefix` and `suffix`: MiniMessage or legacy-coded text shown before and after the player name in the tab list and above the player's head.
 - `name-color`: a `NamedTextColor` name such as `red`, `gold`, `aqua`, or `gray`. Hex colours are not accepted here; an invalid value falls back to `white` with a warning at load.
 
-If no group named `default` is configured, LiteTab uses an empty built-in default group with priority `1000`.
+The `default` group name is not case-sensitive. If no `default` group is configured, LiteTab uses an empty built-in default group with priority `1000`.
 
 ### Colours and text
 
