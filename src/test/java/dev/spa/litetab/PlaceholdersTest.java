@@ -28,6 +28,20 @@ class PlaceholdersTest {
     }
 
     @Test
+    void literalPercentDoesNotHideLaterPlaceholders() {
+        assertEquals("CPU 100% Steve", Placeholders.apply("CPU 100% %player%", CONTEXT));
+        assertEquals("50% and 60% Steve", Placeholders.apply("50% and 60% %player%", CONTEXT));
+        assertEquals("Steve 100%", Placeholders.apply("%player% 100%", CONTEXT));
+        assertEquals("%%Steve", Placeholders.apply("%%%player%", CONTEXT));
+    }
+
+    @Test
+    void unknownPlaceholderKeepsItsClosingPercent() {
+        assertEquals("%unknown%player%", Placeholders.apply("%unknown%player%", CONTEXT));
+        assertEquals("%foo%Steve", Placeholders.apply("%foo%%player%", CONTEXT));
+    }
+
+    @Test
     void capsTpsAtTwenty() {
         assertEquals("20.0", Placeholders.apply("%tps%", contextWithTps(25.0)));
         assertEquals("20.0", Placeholders.apply("%tps%", contextWithTps(20.0)));

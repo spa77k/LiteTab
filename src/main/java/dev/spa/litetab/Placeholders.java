@@ -24,6 +24,11 @@ public final class Placeholders {
     /**
      * Replaces every known {@code %key%} token in one pass.
      *
+     * <p>A {@code %} starts a token only when the text up to the next {@code %} is non-empty and has no
+     * whitespace. Unknown tokens such as {@code %unknown%} are left for PlaceholderAPI. Any other
+     * {@code %} is literal and does not consume the next one, so {@code 100% %player%} still replaces
+     * {@code %player%}.</p>
+     *
      * @param text template text, may be {@code null}
      * @param context current values
      * @return the replaced text, or an empty string when {@code text} is {@code null}
@@ -46,7 +51,13 @@ public final class Placeholders {
                 break;
             }
 
-            String value = valueFor(text.substring(start + 1, end), context);
+            String key = text.substring(start + 1, end);
+            if (!isTokenBody(key)) {
+                search = end;
+                continue;
+            }
+
+            String value = valueFor(key, context);
             if (value != null) {
                 if (out == null) {
                     out = new StringBuilder(text.length() + 32);
@@ -86,5 +97,17 @@ public final class Placeholders {
             case GROUP -> context.group();
             default -> null;
         };
+    }
+
+    private static boolean isTokenBody(String key) {
+        if (key.isEmpty()) {
+            return false;
+        }
+        for (int i = 0; i < key.length(); i++) {
+            if (Character.isWhitespace(key.charAt(i))) {
+                return false;
+            }
+        }
+        return true;
     }
 }
